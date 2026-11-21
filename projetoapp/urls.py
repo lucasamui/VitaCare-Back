@@ -5,9 +5,11 @@ from django.conf import settings
 from rest_framework.routers import DefaultRouter
 
 from cids.api_views import CidViewSet
+from medications.api_views import MedicationViewSet
 
 router = DefaultRouter()
 router.register(r'cids', CidViewSet)
+router.register(r'medications', MedicationViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),

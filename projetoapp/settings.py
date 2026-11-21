@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'persons.apps.PersonsConfig',
     'cids.apps.CidsConfig',
+    'medications.apps.MedicationsConfig',
 ]
 
 MIDDLEWARE = [
