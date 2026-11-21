@@ -8,12 +8,14 @@ from cids.api_views import CidViewSet
 from medications.api_views import MedicationViewSet
 from medicalhistories.api_views import MedicalHistoryViewSet
 from patients.api_views import PatientViewSet
+from doctors.api_views import DoctorViewSet
 
 router = DefaultRouter()
 router.register(r'cids', CidViewSet)
 router.register(r'medications', MedicationViewSet)
 router.register(r'medicalhistories', MedicalHistoryViewSet)
 router.register(r'patients', PatientViewSet)
+router.register(r'doctors', DoctorViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
