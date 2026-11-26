@@ -1,7 +1,11 @@
 from rest_framework import viewsets
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAuthenticated
 from .models import Exam
 from .serializers import ExamSerializer
 
 class ExamViewSet(viewsets.ModelViewSet):
     queryset = Exam.objects.all()
     serializer_class = ExamSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]

@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'exams.apps.ExamsConfig',
     'prescriptions.apps.PrescriptionsConfig',
     'prescriptionitems.apps.PrescriptionitemsConfig',
+    'rest_framework.authtoken',
 ]
 
 MIDDLEWARE = [
