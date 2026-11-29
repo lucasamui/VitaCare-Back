@@ -5,7 +5,8 @@ from .models import Exam
 from .serializers import ExamSerializer
 
 class ExamViewSet(viewsets.ModelViewSet):
-    queryset = Exam.objects.all()
+    # mais recentes primeiro; no mesmo dia, desempata pelo número (senão o Oracle devolve em qualquer ordem)
+    queryset = Exam.objects.order_by('-request_date', '-id')
     serializer_class = ExamSerializer
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]

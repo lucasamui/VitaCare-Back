@@ -5,7 +5,7 @@ from .models import Consult
 from .serializers import ConsultSerializer
 
 class ConsultViewSet(viewsets.ModelViewSet):
-    queryset = Consult.objects.all()
+    queryset = Consult.objects.select_related('patient', 'doctor').prefetch_related('cid')
     serializer_class = ConsultSerializer
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
