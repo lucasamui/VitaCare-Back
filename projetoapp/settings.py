@@ -34,7 +34,9 @@ SECRET_KEY = config('SECRET_KEY')
 #DEBUG = True
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = []
+# Em desenvolvimento aceita qualquer endereço, inclusive o IP do computador na rede
+# (necessário para o app no celular, via Expo Go, acessar a API)
+ALLOWED_HOSTS = ['*'] if DEBUG else ['localhost', '127.0.0.1']
 
 
 # Application definition
