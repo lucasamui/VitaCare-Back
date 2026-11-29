@@ -173,4 +173,5 @@ CORS_ALLOWED_ORIGINS = [
 
 CORS_ALLOW_ALL_ORIGINS = True
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# As tabelas do banco usam AutoField (ver migrações 0002_alter_*_id de cada app)
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
