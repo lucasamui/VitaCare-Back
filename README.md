@@ -9,7 +9,7 @@
 
 API REST de um sistema de gestão de clínica médica: pacientes, médicos, consultas com diagnóstico CID-10, exames e receitas. Ela é consumida pelo app mobile **[VitaCare-Front](https://github.com/lucasamui/VitaCare-Front)** (React Native + Expo).
 
-> Projeto acadêmico desenvolvido em dupla na faculdade, a partir dos roteiros da disciplina. Depois da entrega, foi evoluído com testes automatizados, integração contínua, documentação OpenAPI, filtros na API e configuração de deploy.
+> Projeto acadêmico desenvolvido na faculdade, a partir dos roteiros da disciplina. Depois da entrega, foi evoluído com testes automatizados, integração contínua, documentação OpenAPI, filtros na API e configuração de deploy.
 
 ## Destaques técnicos
 
@@ -212,9 +212,9 @@ O arquivo [`render.yaml`](render.yaml) cria o serviço no [Render](https://rende
 - **Ordenação com desempate por `id`:** no Oracle, registros com a mesma data voltavam em ordem aleatória; ordenar por `-data, -id` deixa a lista estável.
 - **SQLite como alternativa:** o Oracle exige Wallet e mTLS; com SQLite qualquer pessoa roda o projeto e os testes em segundos.
 
-## Integrantes
+## Autor
 
-- Lucas Veras Amui
+- Lucas Veras Amui ([@lucasamui](https://github.com/lucasamui))
 
 ## Licença
 
