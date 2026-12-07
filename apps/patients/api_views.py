@@ -1,11 +1,14 @@
 from rest_framework import viewsets
-from rest_framework.authentication import TokenAuthentication
-from rest_framework.permissions import IsAuthenticated
+
 from .models import Patient
 from .serializers import PatientSerializer
 
+
 class PatientViewSet(viewsets.ModelViewSet):
+    """Pacientes da clínica."""
+
     queryset = Patient.objects.all()
     serializer_class = PatientSerializer
-    authentication_classes = [TokenAuthentication]
-    permission_classes = [IsAuthenticated]
+    search_fields = ['name', 'cpf', 'email', 'health_insurance']
+    filterset_fields = ['sex', 'health_insurance']
+    ordering_fields = ['name', 'birth_date']

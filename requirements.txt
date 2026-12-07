@@ -1,12 +1,15 @@
 asgiref==3.11.0
 Django==5.2.8
 django-cors-headers==4.9.0
-django-filter
+django-filter>=25.1,<26
 django-widget-tweaks
 djangorestframework==3.17.1
+drf-spectacular>=0.28,<1
+gunicorn>=23,<24
 Markdown
 oracledb==4.0.1
 Pillow
 python-decouple==3.8
 sqlparse==0.5.3
 tzdata==2025.2
+whitenoise>=6.9,<7

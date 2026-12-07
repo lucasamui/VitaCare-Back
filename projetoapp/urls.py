@@ -4,6 +4,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 from rest_framework.routers import DefaultRouter
 from rest_framework.authtoken.views import obtain_auth_token
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 from cids.api_views import CidViewSet
 from medications.api_views import MedicationViewSet
@@ -28,7 +29,19 @@ router.register(r'prescriptionitems', PrescriptionItemViewSet)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # documentação da API (antes do router para não ser confundida com um recurso)
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     path('api/', include(router.urls)),
-    path('token-autenticacao/', obtain_auth_token),
-
+    path('', include('core.urls', namespace='core')),
+    path('cids/', include('cids.urls', namespace='cids')),
+    path('medications/', include('medications.urls', namespace='medications')),
+    path('historicos/', include('medicalhistories.urls', namespace='medicalhistories')),
+    path('pacientes/', include('patients.urls', namespace='patients')),
+    path('medicos/', include('doctors.urls', namespace='doctors')),
+    path('consultas/', include('consults.urls', namespace='consults')),
+    path('exames/', include('exams.urls', namespace='exams')),
+    path('receitas/', include('prescriptions.urls', namespace='prescriptions')),
+    path('token-autenticacao/', obtain_auth_token, name='token'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

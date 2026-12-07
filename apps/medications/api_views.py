@@ -1,11 +1,13 @@
 from rest_framework import viewsets
-from rest_framework.authentication import TokenAuthentication
-from rest_framework.permissions import IsAuthenticated
+
 from .models import Medication
 from .serializers import MedicationSerializer
 
+
 class MedicationViewSet(viewsets.ModelViewSet):
+    """Medicamentos disponíveis para as receitas."""
+
     queryset = Medication.objects.all()
     serializer_class = MedicationSerializer
-    authentication_classes = [TokenAuthentication]
-    permission_classes = [IsAuthenticated]
+    search_fields = ['medication', 'brand']
+    ordering_fields = ['medication', 'brand']

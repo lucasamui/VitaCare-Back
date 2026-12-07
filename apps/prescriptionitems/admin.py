@@ -1,3 +1,9 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import PrescriptionItem
+
+
+@admin.register(PrescriptionItem)
+class PrescriptionItemAdmin(admin.ModelAdmin):
+    list_display = ['prescription', 'medication', 'dosage', 'frequency', 'duration']
+    search_fields = ['medication__medication']
