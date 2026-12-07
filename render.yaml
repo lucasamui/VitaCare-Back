@@ -1,0 +1,29 @@
+# Deploy de demonstração no Render (https://render.com) com SQLite.
+# Para usar o Oracle em produção, preencha TNS_NAME, DB_USER, DB_PASSWORD e WALLET_PASSWORD
+# e envie a Wallet como "Secret File".
+services:
+  - type: web
+    name: vitacare-api
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn projetoapp.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: vitacare-api.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://vitacare-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: demo
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: demo@vitacare.app
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
