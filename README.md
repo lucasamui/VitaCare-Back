@@ -7,7 +7,7 @@
 ![Oracle](https://img.shields.io/badge/Oracle-Autonomous_DB-F80000?logo=oracle&logoColor=white)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-API REST de um sistema de gestão de clínica médica: pacientes, médicos, consultas com diagnóstico CID-10, exames e receitas. Ela é consumida pelo app mobile **[VitaCare-Front](https://github.com/lucasamui/VitaCare-Front)** (React Native + Expo) e também tem telas web próprias feitas com templates do Django.
+API REST de um sistema de gestão de clínica médica: pacientes, médicos, consultas com diagnóstico CID-10, exames e receitas. Ela é consumida pelo app mobile **[VitaCare-Front](https://github.com/lucasamui/VitaCare-Front)** (React Native + Expo).
 
 > Projeto acadêmico desenvolvido em dupla na faculdade, a partir dos roteiros da disciplina. Depois da entrega, foi evoluído com testes automatizados, integração contínua, documentação OpenAPI, filtros na API e configuração de deploy.
 
@@ -117,7 +117,6 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-- Telas web: `http://localhost:8000` (pedem login; use o usuário criado no passo 4)
 - Admin: `http://localhost:8000/admin/`
 - Documentação da API: `http://localhost:8000/api/docs/`
 
@@ -199,7 +198,7 @@ Sem token (ou com token inválido) a API responde `401`. Com `?limit=20&offset=0
 python manage.py test tests
 ```
 
-Os testes rodam em SQLite (deixe `TNS_NAME` vazio ou defina `USE_SQLITE=True`) e cobrem autenticação, CRUD, validações (CRM e e-mail), o fluxo completo de uma consulta (exame, receita e itens, com exclusão em cascata), busca, paginação e a proteção das telas web. O GitHub Actions roda lint e testes a cada push.
+Os testes rodam em SQLite (deixe `TNS_NAME` vazio ou defina `USE_SQLITE=True`) e cobrem autenticação, CRUD, validações (CRM e e-mail), o fluxo completo de uma consulta (exame, receita e itens, com exclusão em cascata), busca, paginação e a documentação da API. O GitHub Actions roda lint e testes a cada push.
 
 ## Deploy
 

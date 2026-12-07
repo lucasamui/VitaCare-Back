@@ -183,12 +183,7 @@ class QueryTests(AuthenticatedAPITestCase):
         self.assertIsNotNone(response.data['next'])
 
 
-class DocsAndWebTests(APITestCase):
+class DocsTests(APITestCase):
     def test_schema_openapi_e_publico(self):
         response = self.client.get(reverse('schema'))
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-
-    def test_telas_web_exigem_login(self):
-        response = self.client.get('/pacientes/listar/')
-        self.assertEqual(response.status_code, status.HTTP_302_FOUND)
-        self.assertIn('/admin/login/', response['Location'])
